@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: TechBazaar
+
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
+    username: ${POSTGRES_USERNAME}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  data:
+    mongodb:
+      uri: mongodb://${MONGODB_USERNAME}:${MONGODB_PASSWORD}@${MONGODB_HOST}:${MONGODB_PORT}/${MONGODB_DB}?authSource=${MONGODB_DB}
+      username: ${MONGODB_USERNAME}
+      password: ${MONGODB_PASSWORD}
+      database: ${MONGODB_DB}
+      authentication-database: ${MONGODB_DB}
+    elasticsearch:
+      client:
+        reactive:
+          endpoints: ${ELASTICSEARCH_HOST}:${ELASTICSEARCH_PORT}
+
+
+techbazaar:
+  auth:
+    access-token-expiration: ${ACCESS_TOKEN_EXPIRATION}
+    access-token-secret: ${ACCESS_TOKEN_SECRET}
+    refresh-token-secret: ${REFRESH_TOKEN_SECRET}
+    refresh-token-expiration: ${REFRESH_TOKEN_EXPIRATION}
+    pwd-reset-secret: ${PWD_RESET_TOKEN_SECRET}
+    pwd-reset-token-expiration: ${PWD_RESET_TOKEN_EXPIRATION}
+    pwd-reset-endpoint: http://localhost:8080/api/v1/user/password/reset?token=
+
+  mailtrap:
+    api-token: ${MAILTRAP_API_TOKEN}
+    mail-sender: ${MAIL_SENDER}
+
+  elasticsearch:
+    host: ${ELASTICSEARCH_HOST}
+    port: ${ELASTICSEARCH_PORT}
+logging:
+  level:
+    org:
+      springframework:
+        security:
+          messaging: DEBUG
+        web:
+          socket: DEBUG
+        messaging: DEBUG
